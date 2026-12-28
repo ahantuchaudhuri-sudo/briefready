@@ -65,14 +65,14 @@ async def get_status_checks():
     return [StatusCheck(**status_check) for status_check in status_checks]
 
 from routers.ai import router as ai_router  # noqa: E402
-from routers.download import router as download_router  # noqa: E402
+
 from routers.export import router as export_router  # noqa: E402
 from routers.notion import router as notion_router  # noqa: E402
 from routers.gmail import router as gmail_router  # noqa: E402
 from routers.calendar import router as calendar_router  # noqa: E402
 
 api_router.include_router(ai_router)
-api_router.include_router(download_router)
+
 api_router.include_router(export_router)
 api_router.include_router(notion_router)
 api_router.include_router(gmail_router)
