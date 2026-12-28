@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { motion } from "motion/react";
-import { Copy, Download, FileCode2, FileDown, FilePlus2, FileText, Loader2, Plus, Quote, RotateCcw } from "lucide-react";
+import { Copy, Download, FileDown, FilePlus2, FileText, Loader2, Plus, Quote, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
@@ -192,17 +192,6 @@ export default function Home() {
                 <FilePlus2 className="size-4" /> <span className="hidden sm:inline">New brief</span>
               </Button>
             )}
-            <a
-              href="/api/download/source"
-              download
-              data-testid="download-zip-button"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "border-primary/40 text-accent-foreground hover:bg-accent",
-              )}
-            >
-              <FileCode2 className="size-4" /> <span className="hidden sm:inline">Source</span> .zip
-            </a>
           </div>
         </div>
       </header>
