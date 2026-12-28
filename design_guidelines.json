@@ -1,0 +1,220 @@
+{
+  "theme": "dark",
+  "archetype": "THE PERFORMANCE PRO / ELECTRIC SYNTHETIC UTILITY",
+  "typography": {
+    "font_family_heading": "Space Grotesk Variable, sans-serif",
+    "font_family_body": "JetBrains Mono Variable, monospace",
+    "font_family_mono": "Geist Mono Variable, monospace",
+    "css_import": "@import \"@fontsource-variable/space-grotesk\";\n@import \"@fontsource-variable/jetbrains-mono\";\n@import \"@fontsource-variable/geist-mono\";",
+    "scale_px": {
+      "display": 56,
+      "h1": 40,
+      "h2": 28,
+      "h3": 20,
+      "h4": 16,
+      "body": 14,
+      "caption": 12
+    },
+    "hierarchy_rules": {
+      "display": "font-black tracking-tight text-3xl sm:text-4xl lg:text-5xl uppercase",
+      "h1": "font-bold tracking-tight text-2xl sm:text-3xl text-zinc-100",
+      "h2": "font-semibold tracking-tight text-xl sm:text-2xl text-zinc-200",
+      "h3": "font-medium text-lg text-zinc-200 tracking-normal",
+      "body": "text-sm leading-relaxed text-zinc-300 font-mono",
+      "label": "text-xs uppercase tracking-widest font-mono text-zinc-400"
+    }
+  },
+  "colors": {
+    "accent": "#22C55E",
+    "on_accent": "#05130A",
+    "accent_glow": "#10B981",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B0F14",
+        "on_bg": "#F4F4F5",
+        "on_bg_muted": "#A1A1AA",
+        "roles": {
+          "brand": "#22C55E",
+          "border": "#27272A",
+          "link": "#4ADE80",
+          "error": "#F87171",
+          "success": "#22C55E",
+          "warning": "#FBBF24",
+          "info": "#60A5FA"
+        }
+      },
+      {
+        "name": "header",
+        "kind": "solid",
+        "bg": "#111720",
+        "on_bg": "#F4F4F5",
+        "on_bg_muted": "#A1A1AA",
+        "roles": {
+          "border": "#1F2937",
+          "badge_bg": "#14281E",
+          "badge_text": "#4ADE80"
+        }
+      },
+      {
+        "name": "panel_editor",
+        "kind": "solid",
+        "bg": "#121824",
+        "on_bg": "#F4F4F5",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "quote_highlight": "#1E3A2F",
+          "quote_border": "#22C55E"
+        }
+      },
+      {
+        "name": "card_confirmed",
+        "kind": "solid",
+        "bg": "#0D2218",
+        "on_bg": "#ECFDF5",
+        "on_bg_muted": "#A7F3D0",
+        "roles": {
+          "tag_bg": "#166534",
+          "tag_text": "#DCFCE7",
+          "border": "#22C55E"
+        }
+      },
+      {
+        "name": "card_unclear",
+        "kind": "solid",
+        "bg": "#2A1D0B",
+        "on_bg": "#FEF3C7",
+        "on_bg_muted": "#FDE68A",
+        "roles": {
+          "tag_bg": "#854D0E",
+          "tag_text": "#FEF08A",
+          "border": "#EAB308"
+        }
+      },
+      {
+        "name": "card_missing",
+        "kind": "solid",
+        "bg": "#281216",
+        "on_bg": "#FFE4E6",
+        "on_bg_muted": "#FECDD3",
+        "roles": {
+          "tag_bg": "#9F1239",
+          "tag_text": "#FFE4E6",
+          "border": "#F43F5E"
+        }
+      },
+      {
+        "name": "card_excluded",
+        "kind": "solid",
+        "bg": "#18181B",
+        "on_bg": "#E4E4E7",
+        "on_bg_muted": "#A1A1AA",
+        "roles": {
+          "tag_bg": "#3F3F46",
+          "tag_text": "#F4F4F5",
+          "border": "#71717A"
+        }
+      },
+      {
+        "name": "modal_overlay",
+        "kind": "solid",
+        "bg": "#0D1117",
+        "on_bg": "#F4F4F5",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#334155"
+        }
+      }
+    ]
+  },
+  "entry_surfaces": {
+    "/": "split-pane command deck — input & sample presets on top-left, interactive highlighted source left, live reactive structured draft brief on right with instant copy & zip exports"
+  },
+  "layout_and_grids": {
+    "structure": "Single-page power tool workstation with strict viewport management (collapsible left-side source and right-side interactive brief).",
+    "header_spec": "Fixed top bar (h-16, bg-[#111720], border-b border-[#1F2937], z-40) with Brand title 'BriefReady', sample selector dropdown, Clear button, Analyze Trigger, AI Question Assist button, Copy actions (Markdown/Plain), and Download Source Zip CTA.",
+    "workspace_split": "grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 lg:p-6 min-h-[calc(100vh-4rem)] bg-[#0B0F14]",
+    "left_pane": "lg:col-span-5 flex flex-col gap-4 bg-[#121824] border border-[#1E293B] rounded-lg p-5 shadow-xl overflow-hidden",
+    "right_pane": "lg:col-span-7 flex flex-col gap-4 bg-[#121824] border border-[#1E293B] rounded-lg p-5 shadow-xl overflow-y-auto"
+  },
+  "components_and_features": {
+    "header": {
+      "path": "frontend/src/components/Header.tsx",
+      "elements": [
+        "Brand mark 'BriefReady' with neon green active radar indicator",
+        "Preset selector with 3 realistic client request samples (E-commerce revamp, Mobile MVP, Internal Dashboard)",
+        "Analyze Action Button (Electric Neon green with hover glow)",
+        "AI Assist toggle for smart question expansion",
+        "Export Button Group (Copy Markdown, Copy Plain Text, Download Project ZIP)",
+        "Stats Pill: Counts of Confirmed, Unclear, Missing, Excluded"
+      ]
+    },
+    "input_source_viewer": {
+      "path": "frontend/src/components/SourcePane.tsx",
+      "elements": [
+        "Dual mode: Raw Textarea edit mode AND Highlighted Syntax Span Viewer",
+        "Span highlighters matching category colors (Green for confirmed requirements, Yellow for ambiguities/scope creeps, Red for missing specs, Grey for exclusions)",
+        "Clicking a span in the source highlights the corresponding requirement card on the right",
+        "Sample templates loader buttons ('SaaS MVP', 'Brand Redesign', 'Mobile App API integration')"
+      ]
+    },
+    "brief_workspace": {
+      "path": "frontend/src/components/BriefOutputPane.tsx",
+      "elements": [
+        "Requirement Classification Stream: Confirmed, Unclear, Missing, Excluded requirement cards",
+        "Each requirement card features: Editable title, Source Quote block with line/span locator, Status Pill Switcher dropdown, confidence badge",
+        "Deliverables Checklist: Interactive checkable items, editable names, add custom deliverable button, estimate tags",
+        "Client Questions Generator: Categorized questions requiring client sign-off, priority indicators (High/Med/Low), Add/Delete question inline",
+        "Assumptions & Out-of-Scope section",
+        "Live Markdown Preview toggle modal"
+      ]
+    },
+    "ai_assistant_dialog": {
+      "path": "frontend/src/components/AiAssistModal.tsx",
+      "elements": [
+        "Modal triggering contextual deep analysis using backend heuristics/LLM endpoints",
+        "Generates targeted follow-up questions categorized by Timeline, Technical architecture, Budget, and Legal/Security"
+      ]
+    },
+    "zip_export_handler": {
+      "path": "frontend/src/components/ZipExportModal.tsx",
+      "elements": [
+        "Instant client-side / backend zip bundle generation containing brief.md, deliverables.json, questions.txt, and client-ready-proposal.html"
+      ]
+    }
+  },
+  "motion_and_interactions": {
+    "hover_transitions": "transition-colors duration-150 ease-out",
+    "card_selection": "ring-2 ring-emerald-400 shadow-[0_0_20px_rgba(34,197,94,0.15)] scale-[1.01] transition-all",
+    "badge_animations": "pulse effect on missing specs and unclear alerts",
+    "tab_switching": "framer-motion opacity and slight y-translation transitions"
+  },
+  "accessibility": {
+    "contrast_ratio": "All text tokens exceed WCAG AA 4.5:1 on dark backgrounds",
+    "keyboard_nav": "Full keyboard navigation on all dropdowns, badge filters, tab switches, and checkboxes",
+    "data_testids": {
+      "request_input": "data-testid='request-input-textarea'",
+      "analyze_btn": "data-testid='analyze-request-button'",
+      "sample_select": "data-testid='sample-request-select'",
+      "copy_markdown_btn": "data-testid='copy-markdown-button'",
+      "copy_plain_btn": "data-testid='copy-plaintext-button'",
+      "download_zip_btn": "data-testid='download-zip-button'",
+      "ai_assist_btn": "data-testid='ai-assist-button'",
+      "requirement_card": "data-testid='requirement-item-card'",
+      "status_select": "data-testid='requirement-status-select'",
+      "deliverable_checkbox": "data-testid='deliverable-checkbox'",
+      "add_question_btn": "data-testid='add-question-button'",
+      "question_item": "data-testid='question-list-item'"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Ensure dark mode is permanent and pristine with neon green accents (#22C55E). Use JetBrains Mono for monospace data and Space Grotesk for sharp command headings.",
+    "Implement the deterministic extraction engine in Python / frontend with rule-based heuristics that catch budget, deadlines, tech stacks, unclear phrases (e.g. 'easy to use', 'asap', 'scalable', 'like uber'), explicit exclusions, and key deliverables.",
+    "Ensure all sample inputs load instantly and populate both left and right panes cleanly.",
+    "Ensure clicking quotes in cards scrolls/highlights the span in the left pane and vice versa.",
+    "Ensure Download ZIP bundles the current editable state into markdown and json formats.",
+    "All interactive elements must feature specified data-testid attributes."
+  ]
+}
