@@ -16,16 +16,16 @@
   },
   "rewrites": [
     {
-      "source": "/api/download/source",
-      "destination": { "service": "app" }
-    },
-    {
       "source": "/api/(.*)",
-      "destination": { "service": "backend" }
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "source": "/(.*)",
-      "destination": { "service": "frontend" }
+      "destination": {
+        "service": "frontend"
+      }
     }
   ]
 }
