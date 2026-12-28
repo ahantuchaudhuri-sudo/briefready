@@ -33,20 +33,11 @@ cd backend
 uvicorn server:app --port 8001 --reload
 ```
 
-In a second terminal, from the repository root
+In a second terminal, from the repository root:
 
 ```bash
-python3 scripts/build_source.py
 npm --prefix frontend install --no-package-lock
 npm --prefix frontend run dev
 ```
 
 Open http://localhost:3000. Vite forwards /api to the local FastAPI server. Set MONGO_URL and DB_NAME in backend/.env for database features, and add optional integration variables as needed.
-
-## Project layout
-
-- frontend contains the React application and browser rules engine.
-- backend contains the FastAPI routes and integration clients.
-- api/index.py exposes the FastAPI application to Vercel.
-- scripts/build_source.py creates the source download included in the frontend build.
-- Docker and supervisor files are retained from the original project for the original hosting workflow.
