@@ -14,7 +14,7 @@ from models.ai import AiSuggestRequest, AiSuggestResponse, AiSuggestedQuestion
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5-20250929")
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-6")
 
 SYSTEM_PROMPT = """You help freelancers turn vague client project requests into clear briefs.
 You will receive the client's original request, the points a rules engine already extracted
