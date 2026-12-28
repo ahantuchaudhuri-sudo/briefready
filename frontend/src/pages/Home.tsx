@@ -193,7 +193,7 @@ export default function Home() {
               </Button>
             )}
             <a
-              href="/briefready-source.zip"
+              href="/api/download/source"
               download
               data-testid="download-zip-button"
               className={cn(
