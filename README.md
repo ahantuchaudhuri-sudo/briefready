@@ -2,6 +2,23 @@
 
 BriefReady turns client messages into editable briefs with quoted evidence, open questions, and a deliverables checklist. The rules engine runs in the browser. The React frontend and FastAPI backend deploy together on Vercel.
 
+
+
+
+
+
+## Live Demo
+
+[Open BriefReady] (https://briefready-ebon-six.vercel.app)
+
+
+
+
+
+
+
+
+
 ## Deploy on Vercel
 
 1. Import this GitHub repository into Vercel as a new project.
