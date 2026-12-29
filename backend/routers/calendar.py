@@ -104,10 +104,12 @@ def parse_deadline(text: str, today: date) -> date | None:
 @router.post("/calendar/parse-deadline", response_model=DeadlineParseResponse)
 async def calendar_parse_deadline(req: DeadlineParseRequest):
     """Suggests a concrete date from the brief's deadline wording. Vague words ("soon") give None."""
-    try:
-        tz = await calendar_tz(_conn())
-    except ConnectorError:
-        tz = os.environ.get("APP_TZ", "UTC")
+    tz = os.environ.get("APP_TZ", "UTC")
+    if os.environ.get("GOOGLE_CALENDAR_CONNECTION_ID"):
+        try:
+            tz = await calendar_tz(_conn())
+        except ConnectorError:
+            tz = os.environ.get("APP_TZ", "UTC")
     today = date.fromisoformat(today_iso(tz))
     d = parse_deadline(req.text, today)
     return DeadlineParseResponse(date=d.isoformat() if d else None, timezone=tz, today=today.isoformat())
