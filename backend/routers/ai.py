@@ -66,10 +66,27 @@ async def suggest_questions(req: AiSuggestRequest):
         async with httpx.AsyncClient(timeout=45) as client:
             response = await client.post(
                 "https://api.anthropic.com/v1/messages",
-                headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
-                json={"model": MODEL, "max_tokens": 1200, "system": SYSTEM_PROMPT,
-                      "messages": [{"role": "user", "content": prompt}]},
+                headers={"Authorization": f"Bearer {key}", "anthropic-version": "2026-10-21"},
+                json={
+                    "model": MODEL,
+                    "max_tokens": 4096,
+                    "system": SYSTEM_PROMPT,
+                    "output_config": {"effort": "low"},
+                    "messages": [{"role": "user", "content": prompt}],
+                },
             )
+            if response.is_error:
+                # Log provider diagnostics without logging the key or the client's request text.
+                try:
+                    error = response.json().get("error", {})
+                except ValueError:
+                    error = {}
+                logger.error(
+                    "Anthropic rejected AI suggestion request (status=%s, type=%s, message=%s)",
+                    response.status_code,
+                    str(error.get("type", "unknown"))[:100],
+                    str(error.get("message", "no provider message"))[:300],
+                )
             response.raise_for_status()
             raw = "".join(block.get("text", "") for block in response.json()["content"])
         questions = _parse(raw)
