@@ -13,12 +13,12 @@ The core brief workflow works without external credentials. API routes are avail
 ## Environment variables
 
 - MONGO_URL and DB_NAME configure MongoDB for status records and the saved Notion board mapping. Use a remotely reachable MongoDB instance for these features.
-- ANTHROPIC_API_KEY enables AI question suggestions. ANTHROPIC_MODEL optionally overrides the default model.
+- GEMINI_API_KEY enables free-tier AI question suggestions by default. GEMINI_MODEL optionally overrides the default model (gemini-3.5-flash-lite). AI_PROVIDER defaults to gemini; set it to anthropic only if you intentionally want to use ANTHROPIC_API_KEY.
 - NOTION_CONNECTION_ID, GMAIL_CONNECTION_ID and GOOGLE_CALENDAR_CONNECTION_ID identify existing Emergent connector connections. EMERGENT_LLM_KEY is required by the Emergent connector proxy. These integrations require access to that service.
 - INTEGRATION_PROXY_URL optionally overrides the connector proxy URL.
 - APP_TZ sets the calendar timezone, with UTC as the default.
 
-Keep credentials in Vercel environment variables. AI assist sends the request and extracted points to Anthropic when selected. Gmail creates drafts for review and does not send them.
+Keep credentials in Vercel environment variables. AI assist sends the client's original request and extracted points to the selected model provider. Gemini's free-tier terms currently allow Google to use submitted content to improve its products; avoid sending sensitive client information through this option. Gmail creates drafts for review and does not send them.
 
 ## Local development
 
