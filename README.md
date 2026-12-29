@@ -1,4 +1,4 @@
-<img width="1600" height="944" alt="01-home" src="https://github.com/user-attachments/assets/7d14440a-c45d-4a88-ba28-04a4eb85c760" />
+Home   <img width="1600" height="944" alt="01-home" src="https://github.com/user-attachments/assets/08bf322c-1782-412d-aa02-165b41c35c09" />
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-<img width="1600" height="944" alt="05-missing" src="https://github.com/user-attachments/assets/faeb8d6a-b6bd-42b2-a7c1-53296d5e4115" />
+Draft brief              <img width="1600" height="944" alt="02-brief" src="https://github.com/user-attachments/assets/1a29e254-b58a-48b8-8dff-f0927ccd9de5" />
 
 
 
@@ -14,26 +14,25 @@
 
 
 
-<img width="1600" height="944" alt="04-questions" src="https://github.com/user-attachments/assets/6877742f-ae82-417e-9778-5802d34b9a0d" />
+
+
+Deliverables checklist        <img width="1600" height="944" alt="03-checklist" src="https://github.com/user-attachments/assets/602d82bb-a98b-46e4-beb3-6698c4c63e63" />
 
 
 
 
-
-
-<img width="1600" height="944" alt="03-checklist" src="https://github.com/user-attachments/assets/40549d36-8f78-4d66-8303-c20256379ba5" />
-
+Client questions        <img width="1600" height="944" alt="04-questions" src="https://github.com/user-attachments/assets/1078670e-9190-4d86-a863-afd47f6ade9b" />
 
 
 
 
+Missing details         <img width="1600" height="944" alt="05-missing" src="https://github.com/user-attachments/assets/8a81b6dd-ad49-45ce-8e43-0d1a92925554" />
 
-<img width="1600" height="944" alt="02-brief" src="https://github.com/user-attachments/assets/54ce6133-2643-4245-8a34-0ee91eae15b9" />
 
 
 ## Live Demo
 
-[Open BriefReady] (https://briefready-ebon-six.vercel.app)
+[Open BriefReady] (https://briefready-qcrtqeds4-xyz-3e60.vercel.app)
 
 
 
