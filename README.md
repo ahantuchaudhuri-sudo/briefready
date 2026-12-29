@@ -1,10 +1,34 @@
-# BriefReady
-
-BriefReady turns client messages into editable briefs with quoted evidence, open questions, and a deliverables checklist. The rules engine runs in the browser. The React frontend and FastAPI backend deploy together on Vercel.
+<img width="1600" height="944" alt="01-home" src="https://github.com/user-attachments/assets/7d14440a-c45d-4a88-ba28-04a4eb85c760" />
 
 
 
 
+
+
+
+<img width="1600" height="944" alt="05-missing" src="https://github.com/user-attachments/assets/faeb8d6a-b6bd-42b2-a7c1-53296d5e4115" />
+
+
+
+
+
+
+
+<img width="1600" height="944" alt="04-questions" src="https://github.com/user-attachments/assets/6877742f-ae82-417e-9778-5802d34b9a0d" />
+
+
+
+
+
+
+<img width="1600" height="944" alt="03-checklist" src="https://github.com/user-attachments/assets/40549d36-8f78-4d66-8303-c20256379ba5" />
+
+
+
+
+
+
+<img width="1600" height="944" alt="02-brief" src="https://github.com/user-attachments/assets/54ce6133-2643-4245-8a34-0ee91eae15b9" />
 
 
 ## Live Demo
@@ -13,6 +37,9 @@ BriefReady turns client messages into editable briefs with quoted evidence, open
 
 
 
+# BriefReady
+
+BriefReady turns client messages into editable briefs with quoted evidence, open questions, and a deliverables checklist. The rules engine runs in the browser. The React frontend and FastAPI backend deploy together on Vercel.
 
 
 
