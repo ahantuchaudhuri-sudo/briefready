@@ -4,18 +4,16 @@ import json
 import logging
 import os
 import re
-import uuid
 
-from fastapi import APIRouter, HTTPException
 import httpx
+from fastapi import APIRouter, HTTPException
 
 from models.ai import AiSuggestRequest, AiSuggestResponse, AiSuggestedQuestion
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-6")
-
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 SYSTEM_PROMPT = """You help freelancers turn vague client project requests into clear briefs.
 You will receive the client's original request, the points a rules engine already extracted
 (labelled confirmed / unclear / missing / excluded) and the questions already drafted.
@@ -42,6 +40,8 @@ def _parse(raw: str) -> list[AiSuggestedQuestion]:
     data = json.loads(match.group(0))
     out: list[AiSuggestedQuestion] = []
     for q in data.get("questions", [])[:5]:
+        if not isinstance(q, dict):
+            continue
         text = str(q.get("text", "")).strip()
         if not text:
             continue
@@ -59,40 +59,51 @@ async def suggest_questions(req: AiSuggestRequest):
         f"CLIENT REQUEST (verbatim):\n\"\"\"\n{req.request_text}\n\"\"\"\n\n"
         f"EXTRACTED POINTS:\n{points}\n\nQUESTIONS ALREADY DRAFTED:\n{existing}"
     )
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        raise HTTPException(status_code=503, detail="AI assist requires ANTHROPIC_API_KEY.")
+
+    provider = os.environ.get("AI_PROVIDER", "gemini").strip().lower()
+    if provider == "gemini":
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            raise HTTPException(status_code=503, detail="AI assist requires GEMINI_API_KEY.")
+        model = MODEL
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
+        body = {
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 1024},
+        }
+    elif provider == "anthropic":
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key:
+            raise HTTPException(status_code=503, detail="AI_PROVIDER is anthropic but ANTHROPIC_API_KEY is missing.")
+        model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-6")
+        url = "https://api.anthropic.com/v1/messages"
+        headers = {"Authorization": f"Bearer {key}", "anthropic-version": "2026-10-21"}
+        body = {"model": model, "max_tokens": 1024, "system": SYSTEM_PROMPT,
+                "messages": [{"role": "user", "content": prompt}]}
+    else:
+        raise HTTPException(status_code=503, detail="AI_PROVIDER must be gemini or anthropic.")
+
     try:
         async with httpx.AsyncClient(timeout=45) as client:
-            response = await client.post(
-                "https://api.anthropic.com/v1/messages",
-                headers={"Authorization": f"Bearer {key}", "anthropic-version": "2026-10-21"},
-                json={
-                    "model": MODEL,
-                    "max_tokens": 4096,
-                    "system": SYSTEM_PROMPT,
-                    "output_config": {"effort": "low"},
-                    "messages": [{"role": "user", "content": prompt}],
-                },
-            )
+            response = await client.post(url, headers=headers, json=body)
             if response.is_error:
-                # Log provider diagnostics without logging the key or the client's request text.
-                try:
-                    error = response.json().get("error", {})
-                except ValueError:
-                    error = {}
-                logger.error(
-                    "Anthropic rejected AI suggestion request (status=%s, type=%s, message=%s)",
-                    response.status_code,
-                    str(error.get("type", "unknown"))[:100],
-                    str(error.get("message", "no provider message"))[:300],
-                )
+                logger.error("AI provider rejected suggestion request (provider=%s, status=%s)",
+                             provider, response.status_code)
             response.raise_for_status()
-            raw = "".join(block.get("text", "") for block in response.json()["content"])
+            payload = response.json()
+        if provider == "gemini":
+            candidates = payload.get("candidates", [])
+            parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+            raw = "".join(part.get("text", "") for part in parts)
+        else:
+            raw = "".join(block.get("text", "") for block in payload.get("content", []))
         questions = _parse(raw)
-    except Exception as exc:  # surface a clean error to the UI
-        logger.exception("AI suggest failed")
+    except Exception as exc:
+        logger.exception("AI suggestion failed (provider=%s)", provider)
         raise HTTPException(status_code=502, detail="AI assist is currently unavailable.") from exc
+
     existing_lower = {q.strip().lower() for q in req.existing_questions}
     questions = [q for q in questions if q.text.strip().lower() not in existing_lower]
-    return AiSuggestResponse(questions=questions, model=MODEL)
+    return AiSuggestResponse(questions=questions, model=model)
