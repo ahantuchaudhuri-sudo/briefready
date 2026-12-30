@@ -16,11 +16,11 @@ interface Props {
 }
 
 const KIND: Record<ReplyChange["kind"], { name: string; cls: string; Icon: typeof CheckCircle2 }> = {
-  resolved: { name: "Resolved", cls: "text-[#4ADE80]", Icon: CheckCircle2 },
-  changed: { name: "Changed", cls: "text-[#60A5FA]", Icon: RefreshCw },
-  new: { name: "New", cls: "text-[#93C5FD]", Icon: PlusCircle },
-  updated: { name: "Still unclear", cls: "text-[#FACC15]", Icon: TriangleAlert },
-  open: { name: "Open", cls: "text-zinc-400", Icon: CircleDot },
+  resolved: { name: "Resolved", cls: "text-good", Icon: CheckCircle2 },
+  changed: { name: "Changed", cls: "text-info", Icon: RefreshCw },
+  new: { name: "New", cls: "text-info-ink", Icon: PlusCircle },
+  updated: { name: "Still unclear", cls: "text-warn-ink", Icon: TriangleAlert },
+  open: { name: "Open", cls: "text-ink-muted", Icon: CircleDot },
 };
 
 export default function ReplyPanel({ brief, onApply, selectedId, onSelect }: Props) {
@@ -41,11 +41,18 @@ export default function ReplyPanel({ brief, onApply, selectedId, onSelect }: Pro
   };
 
   return (
-    <section id="sec-reply" data-testid="client-reply-panel" className="scroll-mt-24 rounded-xl border border-[#60A5FA]/25 bg-[#0D1117]/70 p-4">
-      <h3 className="flex items-center gap-2 font-heading text-lg font-semibold text-zinc-100">
-        <MailOpen className="size-5 text-[#60A5FA]" /> Client replied? Update the brief
+    <section
+      id="sec-reply"
+      data-testid="client-reply-panel"
+      className="scroll-mt-24 rounded-2xl border border-info/20 bg-info/[0.045] p-4 shadow-[inset_0_1px_0_var(--pill-highlight)] lg:p-5"
+    >
+      <h3 className="flex items-center gap-2.5 font-heading text-lg font-semibold tracking-tight text-ink">
+        <span className="flex size-7 items-center justify-center rounded-lg border border-info/25 bg-info/10 text-info-ink">
+          <MailOpen className="size-4" />
+        </span>
+        Client replied? Update the brief
       </h3>
-      <p className="mt-1 text-xs text-zinc-400">
+      <p className="mt-2 text-xs leading-relaxed text-ink-muted">
         Paste the client's answer. The same rules check it, mark which Unclear or Missing points are now resolved
         (quoting the reply), and tick off answered questions.
       </p>
@@ -53,11 +60,11 @@ export default function ReplyPanel({ brief, onApply, selectedId, onSelect }: Pro
       {replies.map((r, i) => {
         const pts = brief.points.filter((p) => p.sourceId === r.id && quoteMatches(r.text, p));
         return (
-          <div key={r.id} data-testid="client-reply-item" className="mt-3 rounded-lg border border-border bg-[#0B0F14] p-3">
-            <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          <div key={r.id} data-testid="client-reply-item" className="glass-inset mt-3 rounded-xl p-3">
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
               Reply {i + 1} · {new Date(r.at).toLocaleString()}
             </p>
-            <p className="whitespace-pre-wrap font-mono text-sm leading-7 text-zinc-300">
+            <p className="font-mono text-[13px] leading-7 whitespace-pre-wrap text-ink-soft">
               <HighlightedText text={r.text} points={pts} selectedId={selectedId} onSelect={onSelect} />
             </p>
           </div>
@@ -65,15 +72,17 @@ export default function ReplyPanel({ brief, onApply, selectedId, onSelect }: Pro
       })}
 
       {changes.length > 0 && (
-        <ul data-testid="reply-changes-list" className="mt-3 flex flex-col gap-1 rounded-lg border border-border bg-[#0B0F14] p-3">
-          <li className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">What changed in the last reply</li>
+        <ul data-testid="reply-changes-list" className="glass-inset mt-3 flex flex-col gap-1.5 rounded-xl p-3">
+          <li className="mb-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+            What changed in the last reply
+          </li>
           {changes.map((c, i) => {
             const k = KIND[c.kind];
             return (
-              <li key={i} data-testid={`reply-change-${c.kind}`} className="flex items-start gap-2 text-sm text-zinc-300">
+              <li key={i} data-testid={`reply-change-${c.kind}`} className="flex items-start gap-2 text-[13px] text-ink-soft">
                 <k.Icon className={cn("mt-0.5 size-4 shrink-0", k.cls)} />
                 <span>
-                  <span className={cn("font-mono text-xs", k.cls)}>{k.name}</span> · {c.text}
+                  <span className={cn("font-mono text-[11px] font-medium", k.cls)}>{k.name}</span> · {c.text}
                 </span>
               </li>
             );
@@ -86,9 +95,9 @@ export default function ReplyPanel({ brief, onApply, selectedId, onSelect }: Pro
         onChange={(e) => setDraft(e.target.value)}
         data-testid="client-reply-input"
         placeholder={'e.g. "We need 5 pages by 10 January. Budget is $2,000. We\'ll provide the copy."'}
-        className="mt-3 min-h-[90px] bg-[#0B0F14] font-mono text-sm"
+        className="glass-textarea mt-3 min-h-[94px] font-mono text-[13px] leading-relaxed"
       />
-      <Button onClick={check} data-testid="client-reply-check-button" className="mt-2 bg-[#60A5FA] text-[#06101F] hover:bg-[#93C5FD]">
+      <Button onClick={check} data-testid="client-reply-check-button" className="btn-info mt-2.5">
         <RefreshCw className="size-4" /> Check reply &amp; update brief
       </Button>
     </section>

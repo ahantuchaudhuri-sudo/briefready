@@ -1,8 +1,10 @@
+import { motion } from "motion/react";
 import { Crosshair, ShieldAlert, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { EASE_OUT } from "@/lib/motion";
 import { TOPIC_NAMES, quoteMatches } from "@/lib/brief/engine";
 import type { BriefPoint, Label } from "@/lib/brief/types";
 import { LABEL_META, LABEL_ORDER } from "./labels";
@@ -30,36 +32,49 @@ export default function PointCard({ point, sourceText, selected, onLocate, onCha
   const unsourcedConfirm = point.label === "confirmed" && !verified;
 
   return (
-    <article
+    <motion.article
       id={`card-${point.id}`}
       data-testid="requirement-item-card"
       data-label={point.label}
+      data-selected={selected || undefined}
+      // Shared element: when a point's label changes it flies to its new section.
+      layout
+      layoutId={`point-${point.id}`}
+      initial={{ opacity: 0, y: 8, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ layout: { duration: 0.42, ease: EASE_OUT }, duration: 0.3, ease: EASE_OUT }}
       className={cn(
-        "group rounded-lg border border-border border-l-4 p-3.5 transition-[box-shadow,transform] duration-200",
+        "glass-card group relative rounded-xl border border-line/[0.08] border-l-4 p-3.5",
         meta.card,
-        selected && "flash-in ring-2 ring-[#4ADE80] shadow-[0_0_22px_rgba(34,197,94,0.18)]",
+        selected && "flash-in ring-2 ring-primary",
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400" data-testid="requirement-topic">
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-2">
+        <span className="flex min-h-7 flex-wrap items-center gap-2">
+          <span
+            className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-ink-muted"
+            data-testid="requirement-topic"
+          >
             {TOPIC_NAMES[point.topic]}
           </span>
           {point.change && (
             <span
               data-testid="requirement-change-badge"
-              className="rounded border border-[#60A5FA]/40 bg-[#60A5FA]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#93C5FD]"
+              className="rounded-md border border-info/35 bg-info/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-info-ink"
             >
               {CHANGE_NAMES[point.change]}
             </span>
           )}
         </span>
-        <div className="flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1">
           <Select value={point.label} onValueChange={(v: string) => onChange({ label: v as Label })}>
             <SelectTrigger
               size="sm"
               data-testid="requirement-status-select"
-              className={cn("h-7 min-w-[118px] border font-mono text-xs", meta.chip)}
+              className={cn(
+                "h-7 min-w-[118px] rounded-lg py-0 font-mono text-[11px] font-medium shadow-[inset_0_1px_0_var(--pill-highlight)]",
+                meta.chip,
+              )}
             >
               <SelectValue>{(v) => LABEL_META[v as Label]?.name}</SelectValue>
             </SelectTrigger>
@@ -74,11 +89,11 @@ export default function PointCard({ point, sourceText, selected, onLocate, onCha
           </Select>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon-xs"
             onClick={onDelete}
             aria-label="Delete point"
             data-testid="requirement-delete-button"
-            className="text-zinc-500 opacity-60 transition-opacity duration-150 hover:text-[#FB7185] group-hover:opacity-100"
+            className="text-ink-muted opacity-60 transition-opacity duration-200 hover:bg-bad/10 hover:text-bad-ink group-hover:opacity-100"
           >
             <Trash2 className="size-3.5" />
           </Button>
@@ -89,7 +104,8 @@ export default function PointCard({ point, sourceText, selected, onLocate, onCha
         value={point.value}
         onChange={(e) => onChange({ value: e.target.value })}
         data-testid="requirement-value-input"
-        className="mt-2 h-9 border-transparent bg-black/20 font-heading text-[15px] font-medium text-zinc-100 transition-colors duration-150 hover:border-border focus-visible:border-primary/60"
+        aria-label="Requirement summary"
+        className="mt-2.5 h-9 border-transparent bg-field-inset px-2.5 font-heading text-[14.5px] font-medium text-ink shadow-none hover:border-line/[0.1] hover:bg-surface/[0.05] focus-visible:border-primary/50 focus-visible:bg-surface/[0.06]"
       />
 
       {point.quote !== null ? (
@@ -97,28 +113,28 @@ export default function PointCard({ point, sourceText, selected, onLocate, onCha
           type="button"
           onClick={onLocate}
           data-testid="requirement-source-quote"
-          className="mt-2 flex w-full items-start gap-2 rounded-md border-l-2 border-[#22C55E]/60 bg-[#1E3A2F]/40 px-2.5 py-1.5 text-left font-mono text-xs text-zinc-300 transition-colors duration-150 hover:bg-[#1E3A2F]/80"
+          className="mt-2.5 flex w-full items-start gap-2 rounded-lg border-l-2 border-primary/65 bg-primary/[0.08] px-2.5 py-2 text-left font-mono text-[11.5px] leading-relaxed text-ink-soft transition-[background-color,box-shadow] duration-200 hover:bg-primary/[0.14] hover:shadow-[0_0_20px_-8px_var(--primary)]"
         >
           <Crosshair className="mt-0.5 size-3.5 shrink-0 text-primary" />
           <span>
-            <span className="text-zinc-500">{point.sourceId ? "client replied " : "client wrote "}</span>“{point.quote}”
-            {!verified && <span className="ml-1 text-[#FB7185]">(no longer matches the source)</span>}
+            <span className="text-ink-muted">{point.sourceId ? "client replied " : "client wrote "}</span>“{point.quote}”
+            {!verified && <span className="ml-1 text-bad-ink">(no longer matches the source)</span>}
           </span>
         </button>
       ) : (
-        <p className="mt-2 font-mono text-xs text-zinc-500" data-testid="requirement-no-quote">
+        <p className="mt-2.5 font-mono text-[11px] text-ink-muted" data-testid="requirement-no-quote">
           Not mentioned anywhere in the request.
         </p>
       )}
 
-      <p className="mt-1.5 text-xs text-zinc-400" data-testid="requirement-note">
+      <p className="mt-2 text-[11.5px] leading-relaxed text-ink-muted" data-testid="requirement-note">
         {point.note}
       </p>
       {unsourcedConfirm && (
-        <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-[#FACC15]" data-testid="requirement-manual-flag">
+        <p className="mt-1.5 flex items-center gap-1 font-mono text-[10.5px] text-warn-ink" data-testid="requirement-manual-flag">
           <ShieldAlert className="size-3" /> Confirmed by you, not by a client quote
         </p>
       )}
-    </article>
+    </motion.article>
   );
 }

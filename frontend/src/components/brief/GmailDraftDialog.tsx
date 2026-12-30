@@ -75,7 +75,7 @@ export default function GmailDraftDialog({ brief }: { brief: Brief }) {
           </Button>
         }
       />
-      <DialogContent data-testid="gmail-draft-dialog" className="border-border bg-[#0D1117] sm:max-w-xl">
+      <DialogContent data-testid="gmail-draft-dialog" className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="font-heading">Turn open questions into a Gmail draft</DialogTitle>
           <DialogDescription>

@@ -40,6 +40,13 @@ Missing details.         <img width="1600" height="944" alt="05-missing" src="ht
 
 BriefReady turns client messages into editable briefs with quoted evidence, open questions, and a deliverables checklist. The rules engine runs in the browser. The React frontend and FastAPI backend deploy together on Vercel.
 
+## Interface
+
+- Liquid-glass workspace with light, dark and system themes. The choice is saved in the browser, and system mode follows the OS setting.
+- Scroll-driven brief navigation: jump between sections from the sticky toolbar, the progress rail on desktop, or the command palette (`Ctrl+K` / `⌘K`). The active section updates as you read, and the toolbar tucks away while scrolling down.
+- On desktop the original request sits beside the draft brief. On smaller screens a workspace switcher toggles between Request and Brief, and a thumb dock keeps Edit and Copy brief one tap away.
+- Theme changes, label changes and section jumps animate with shared-element motion. Motion respects `prefers-reduced-motion`, and translucent surfaces fall back to solid panels under `prefers-reduced-transparency`.
+
 
 
 

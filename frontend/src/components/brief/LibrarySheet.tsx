@@ -21,14 +21,19 @@ export default function LibrarySheet({ library, currentId, open, onOpenChange, o
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger
         render={
-          <Button variant="ghost" size="sm" data-testid="library-open-button" className="relative">
-            <FolderOpen className="size-4" /> <span className="hidden sm:inline">Briefs</span>
-            <span className="font-mono text-xs text-muted-foreground">{library.length}</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            data-testid="library-open-button"
+            className="relative rounded-full border border-line/[0.08] bg-surface/[0.03] px-2.5 text-ink hover:border-line/[0.14] hover:bg-surface/[0.07] sm:px-3"
+          >
+            <FolderOpen className="size-4 text-ink-muted" /> <span className="hidden sm:inline">Briefs</span>
+            <span className="flex min-w-5 items-center justify-center rounded-full bg-surface/[0.06] px-1.5 font-mono text-[10px] text-ink-muted">{library.length}</span>
             {overdueBriefs > 0 && (
               <span
                 data-testid="library-followup-badge"
                 title={`${overdueBriefs} brief(s) need a follow-up`}
-                className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-[#E11D48] font-mono text-[10px] font-bold text-white shadow-[0_0_12px_rgba(225,29,72,0.7)]"
+                className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-bad font-mono text-[10px] font-bold text-bad-contrast shadow-[0_0_12px_-2px_var(--bad)]"
               >
                 {overdueBriefs}
               </span>
@@ -36,15 +41,15 @@ export default function LibrarySheet({ library, currentId, open, onOpenChange, o
           </Button>
         }
       />
-      <SheetContent side="right" data-testid="library-sheet" className="w-full border-border bg-[#0D1117] sm:max-w-md">
-        <SheetHeader>
+      <SheetContent side="right" data-testid="library-sheet" className="w-full sm:max-w-md">
+        <SheetHeader className="p-5 pb-3">
           <SheetTitle className="font-heading text-xl">Saved briefs</SheetTitle>
-          <SheetDescription>
+          <SheetDescription className="leading-relaxed">
             Saved in this browser. A red badge means high-priority questions have waited {FOLLOW_UP_DAYS}+ days for the
             client.
           </SheetDescription>
         </SheetHeader>
-        <ul className="flex flex-col gap-2 overflow-y-auto px-4 pb-6">
+        <ul className="scroll-slim flex flex-col gap-2 overflow-y-auto px-5 pb-6">
           {library.length === 0 && <li className="text-sm text-muted-foreground">No saved briefs yet.</li>}
           {library.map((b) => {
             const overdue = overdueQuestions(b);
@@ -54,9 +59,9 @@ export default function LibrarySheet({ library, currentId, open, onOpenChange, o
                 key={b.id}
                 data-testid="library-item"
                 className={cn(
-                  "group rounded-lg border bg-[#121824] p-3 transition-[border-color,transform] duration-150 hover:-translate-y-0.5",
-                  overdue.length ? "border-[#E11D48]/60" : "border-border hover:border-primary/50",
-                  b.id === currentId && "ring-1 ring-primary/60",
+                  "glass-card group rounded-xl border bg-surface/[0.035] p-3.5 hover:bg-surface/[0.05]",
+                  overdue.length ? "border-bad/50" : "border-line/[0.08] hover:border-primary/40",
+                  b.id === currentId && "border-primary/40 bg-primary/[0.06] ring-1 ring-primary/45",
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -64,10 +69,10 @@ export default function LibrarySheet({ library, currentId, open, onOpenChange, o
                     type="button"
                     onClick={() => onOpenBrief(b)}
                     data-testid="library-item-open"
-                    className="flex-1 text-left"
+                    className="min-w-0 flex-1 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
-                    <p className="font-heading font-semibold text-zinc-100">{b.title}</p>
-                    <p className="mt-0.5 line-clamp-1 font-mono text-[11px] text-zinc-500">“{b.request}”</p>
+                    <p className="font-heading font-semibold text-ink">{b.title}</p>
+                    <p className="mt-0.5 line-clamp-1 font-mono text-[11px] text-ink-muted">“{b.request}”</p>
                   </button>
                   <Button
                     variant="ghost"
@@ -75,18 +80,18 @@ export default function LibrarySheet({ library, currentId, open, onOpenChange, o
                     aria-label="Delete brief"
                     onClick={() => onDelete(b.id!)}
                     data-testid="library-item-delete"
-                    className="text-zinc-500 opacity-50 hover:text-[#FB7185] group-hover:opacity-100"
+                    className="text-ink-muted opacity-50 hover:text-bad-ink group-hover:opacity-100"
                   >
                     <Trash2 className="size-3.5" />
                   </Button>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+                <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted">
                   <span>{open} open question{open === 1 ? "" : "s"}</span>
                   <span>· {new Date(b.updatedAt ?? b.analysedAt).toLocaleDateString()}</span>
                   {overdue.length > 0 && (
                     <span
                       data-testid="library-item-followup-badge"
-                      className="flex items-center gap-1 rounded bg-[#E11D48] px-1.5 py-0.5 font-bold text-white"
+                      className="flex items-center gap-1 rounded bg-bad px-1.5 py-0.5 font-bold text-bad-contrast"
                     >
                       <BellRing className="size-3" /> Follow up: {overdue.length} waiting {FOLLOW_UP_DAYS}+ days
                     </span>

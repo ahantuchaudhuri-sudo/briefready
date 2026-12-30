@@ -92,12 +92,12 @@ export default function NotionExportDialog({ brief, onBoardSaved }: Props) {
     >
       <DialogTrigger
         render={
-          <Button size="sm" variant="secondary" data-testid="notion-export-open-button">
+          <Button size="sm" variant="secondary" data-testid="notion-export-open-button" className="h-9 px-3">
             <Send className="size-3.5" /> Notion
           </Button>
         }
       />
-      <DialogContent data-testid="notion-export-dialog" className="border-border bg-[#0D1117]">
+      <DialogContent data-testid="notion-export-dialog" className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-heading">Send brief to Notion</DialogTitle>
           <DialogDescription>
@@ -122,7 +122,7 @@ export default function NotionExportDialog({ brief, onBoardSaved }: Props) {
                 target="_blank"
                 rel="noreferrer"
                 data-testid="notion-board-link"
-                className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm text-zinc-300 transition-colors duration-150 hover:border-primary/50"
+                className="flex items-center gap-2 rounded-lg border border-border p-3 text-sm text-ink-soft transition-colors duration-150 hover:border-primary/50"
               >
                 <Table2 className="size-4 text-primary" /> Open the BriefReady Projects board
               </a>
@@ -143,14 +143,16 @@ export default function NotionExportDialog({ brief, onBoardSaved }: Props) {
                   onClick={() => setMode(m)}
                   data-testid={`notion-mode-${m}`}
                   className={cn(
-                    "rounded-lg border p-2.5 text-left transition-[border-color,background-color] duration-150",
-                    mode === m ? "border-primary bg-accent" : "border-border hover:border-primary/40",
+                    "rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow] duration-200",
+                    mode === m
+                      ? "border-primary/50 bg-primary/[0.1] shadow-[inset_0_1px_0_var(--pill-highlight),0_0_24px_-12px_var(--primary)]"
+                      : "border-line/[0.08] bg-surface/[0.025] hover:border-primary/35 hover:bg-surface/[0.045]",
                   )}
                 >
-                  <span className="flex items-center gap-1.5 font-heading text-sm font-semibold text-zinc-100">
+                  <span className="flex items-center gap-1.5 font-heading text-sm font-semibold text-ink">
                     <Icon className="size-4 text-primary" /> {name}
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-zinc-400">{hint}</span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-ink-muted">{hint}</span>
                 </button>
               ))}
             </div>
@@ -162,11 +164,11 @@ export default function NotionExportDialog({ brief, onBoardSaved }: Props) {
                 <Loader2 className="size-4 animate-spin" /> Loading your shared Notion pages…
               </p>
             ) : parents.isError ? (
-              <p data-testid="notion-parents-error" className="text-sm text-[#FB7185]">
+              <p data-testid="notion-parents-error" className="text-sm text-bad-ink">
                 {errText(parents.error, "Notion is unavailable right now.")}
               </p>
             ) : list.length === 0 ? (
-              <p data-testid="notion-parents-empty" className="text-sm text-[#FACC15]">
+              <p data-testid="notion-parents-empty" className="text-sm text-warn-ink">
                 No shared Notion pages found. Reconnect Notion in the chat and select a page to share.
               </p>
             ) : (

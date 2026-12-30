@@ -58,7 +58,7 @@ export default function HighlightedText({ text, points, vague = [], selectedId, 
         const txt = text.slice(seg.start, seg.end);
         if (!seg.points.length) {
           return (
-            <span key={i} className={cn(seg.vague && "underline decoration-[#EAB308] decoration-dotted underline-offset-4")}>
+            <span key={i} className={cn(seg.vague && "underline decoration-warn decoration-dotted underline-offset-4")}>
               {txt}
             </span>
           );
@@ -72,12 +72,13 @@ export default function HighlightedText({ text, points, vague = [], selectedId, 
             key={i}
             id={anchor ? `src-${anchor.id}` : undefined}
             data-testid="source-highlight-span"
+            data-selected={isSel || undefined}
             title={seg.points.map((p) => `${LABEL_META[p.label].name}: ${p.value}`).join("\n")}
             onClick={() => onSelect(target.id)}
             className={cn(
-              "cursor-pointer rounded-[3px] px-0.5 transition-[box-shadow,background-color] duration-150 hover:brightness-125",
+              "cursor-pointer rounded-[4px] px-0.5 transition-[box-shadow,background-color,filter] duration-200 hover:brightness-95 dark:hover:brightness-125",
               LABEL_META[top.label].mark,
-              isSel && "ring-2 ring-[#4ADE80] shadow-[0_0_16px_rgba(34,197,94,0.5)]",
+              isSel && "flash-in brightness-105 ring-2 ring-primary",
             )}
           >
             {txt}

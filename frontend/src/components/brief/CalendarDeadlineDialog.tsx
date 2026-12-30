@@ -96,12 +96,12 @@ export default function CalendarDeadlineDialog({ brief, onSaved }: Props) {
     >
       <DialogTrigger
         render={
-          <Button size="sm" variant="secondary" data-testid="calendar-open-button">
+          <Button size="sm" variant="secondary" data-testid="calendar-open-button" className="h-9 px-3">
             <CalendarPlus className="size-3.5" /> Calendar
           </Button>
         }
       />
-      <DialogContent data-testid="calendar-dialog" className="border-border bg-[#0D1117]">
+      <DialogContent data-testid="calendar-dialog">
         <DialogHeader>
           <DialogTitle className="font-heading">Add the deadline to Google Calendar</DialogTitle>
           <DialogDescription>
@@ -122,23 +122,23 @@ export default function CalendarDeadlineDialog({ brief, onSaved }: Props) {
           </a>
         ) : (
           <div className="flex flex-col gap-3">
-            <div data-testid="calendar-deadline-source" className="rounded-lg border border-border bg-[#121824] p-3 text-sm">
+            <div data-testid="calendar-deadline-source" className="glass-inset rounded-xl p-3.5 text-sm">
               {deadline ? (
                 <>
                   <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
                     Brief deadline · {confirmed ? "confirmed" : "unclear"}
                   </span>
-                  <p className="mt-1 text-zinc-200">
+                  <p className="mt-1 text-ink">
                     {deadline.value}
-                    {deadline.quote && <span className="text-zinc-500"> (client wrote “{deadline.quote}”)</span>}
+                    {deadline.quote && <span className="text-ink-muted"> (client wrote “{deadline.quote}”)</span>}
                   </p>
                 </>
               ) : (
-                <p className="text-zinc-400">No deadline in this brief yet.</p>
+                <p className="text-ink-muted">No deadline in this brief yet.</p>
               )}
             </div>
             {(!confirmed || (open && !parsed.isLoading && !parsed.data?.date)) && (
-              <p data-testid="calendar-unconfirmed-warning" className="flex items-start gap-2 text-xs text-[#FACC15]">
+              <p data-testid="calendar-unconfirmed-warning" className="flex items-start gap-2 text-xs text-warn-ink">
                 <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
                 {confirmed
                   ? "Couldn't read an exact date from the wording. Pick the date yourself."
@@ -154,7 +154,6 @@ export default function CalendarDeadlineDialog({ brief, onSaved }: Props) {
                   value={value}
                   onChange={(e) => setDate(e.target.value)}
                   data-testid="calendar-date-input"
-                  className="[color-scheme:dark]"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -174,7 +173,7 @@ export default function CalendarDeadlineDialog({ brief, onSaved }: Props) {
               </div>
             </div>
             {parsed.data && (
-              <p className="font-mono text-[10px] text-zinc-500">
+              <p className="font-mono text-[10px] text-ink-muted">
                 Read from the wording, relative to today ({parsed.data.today}, {parsed.data.timezone}).
               </p>
             )}
